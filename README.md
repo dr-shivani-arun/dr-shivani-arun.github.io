@@ -15,6 +15,7 @@ npm run build    # output in dist/
 | Research projects and publications | `src/content/research/*.md` (one file each) |
 | Health education modules | `src/content/healthEducation/*.md` (one file each) |
 | Roles, education, awards, certifications, skills | `src/data/profile.ts` |
+| CV page and PDF | Built from the same files. After changes, open `/cv`, print to PDF and save it as `public/shivani-arun-cv.pdf` |
 | Images | See [IMAGE_UPLOAD_GUIDE.md](IMAGE_UPLOAD_GUIDE.md) |
 | Colours, type and layout | `src/styles/global.css` |
 

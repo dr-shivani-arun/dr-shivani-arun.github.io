@@ -240,3 +240,32 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .focus { grid-template-columns: 1.1fr 1fr; }
   .questions article { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); }
 }
+
+/* CV: also the source of the PDF */
+.vita { padding-block: clamp(2rem, 5vw, 4.5rem) var(--gap); }
+.vita header p { margin-top: 0.75rem; max-width: none; }
+.vita header a:not(.btn) { display: inline-block; margin-right: 1.25rem; padding-block: 0.2rem; }
+.vita section { margin-top: clamp(2.25rem, 4vw, 3.25rem); }
+.vita section > p, .vita article { margin-top: 1.1rem; }
+.vita article { display: grid; gap: 0.2rem 2rem; }
+.vita h3 { font-size: var(--text-base); }
+.vita .when { color: var(--muted); font-size: var(--text-sm); }
+.vita ul { margin: 0.4rem 0 0 1.1rem; }
+.vita li::marker { color: var(--accent); }
+.vita strong { font-weight: 600; }
+@media (min-width: 40rem) { .vita article { grid-template-columns: 11rem 1fr; } }
+@page { size: A4; margin: 16mm 17mm; }
+@media print {
+  body { background: #fff; font-size: 9.5pt; line-height: 1.4; }
+  .site-header, .site-footer, .vita .screen { display: none; }
+  .vita { width: 100%; padding: 0; }
+  .vita h1 { font-size: 25pt; }
+  .vita h2 { font-size: 14pt; color: var(--accent); break-after: avoid; }
+  .vita h3 { font-size: 9.5pt; text-wrap: wrap; }
+  .vita header p { margin-top: 4pt; }
+  .vita section { margin-top: 15pt; }
+  .vita section > p, .vita article { margin-top: 6pt; }
+  .vita article { grid-template-columns: 34mm 1fr; break-inside: avoid; }
+  .vita .when { font-size: 8.5pt; }
+  .vita p, .vita li { max-width: none; }
+}

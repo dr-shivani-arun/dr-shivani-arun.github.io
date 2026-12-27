@@ -10,6 +10,8 @@ export default defineConfig({
       serialize: (item) => {
         const priorities = {
           '/': 1.0,
+          '/ai-mental-health': 0.9,
+          '/cv': 0.8,
           '/about': 0.8,
           '/experience': 0.8,
           '/research': 0.9,

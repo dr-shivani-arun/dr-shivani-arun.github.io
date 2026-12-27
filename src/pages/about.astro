@@ -1,8 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+const profilePage = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: 'https://dr-shivani-arun.github.io/about/',
+  mainEntity: { '@id': 'https://dr-shivani-arun.github.io/#person' },
+};
 import { awards, certifications, skills } from '../data/profile';
 ---
-<BaseLayout title="About" description="About Dr. Shivani Arun, a dentist and MPH gold medalist working in public health research at IISc Bengaluru.">
+<BaseLayout title="About" description="About Dr. Shivani Arun, a dentist and MPH gold medalist working in public health research at IISc Bengaluru." jsonLd={profilePage}>
   <section class="wrap about">
     <div>
       <h1>About Shivani</h1>
@@ -11,7 +17,7 @@ import { awards, certifications, skills } from '../data/profile';
       <p>She designs, delivers and coordinates online courses and community health initiatives for frontline health workers, with a focus on evidence-based oral health.</p>
       <p>Her work spans research, project coordination and content development. She has managed multi-institutional campaigns, written training materials, evaluated programmes with data and worked directly with communities, building on her experience of patient care.</p>
       <p>She is currently a Senior Project Associate at the Isaac Centre for Public Health, Indian Institute of Science, in Bengaluru. Her aim is to advance health equity by closing knowledge gaps and making good health education easy to reach.</p>
-      <a class="more" href="/experience">Full experience and education</a>
+      <a class="more" href="/cv">View or download her CV</a>
     </div>
     <img src="/portrait.webp" width="800" height="800" alt="Portrait of Dr. Shivani Arun" />
   </section>

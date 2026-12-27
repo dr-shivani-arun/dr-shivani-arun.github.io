@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { roles, education, awards, certifications, skills, span, email, linkedin, orcid } from '../data/profile';
+const projects = (await getCollection('research')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const where = (org: string, place: string) => (org.includes(place) ? org : `${org}, ${place}`);
+const list = (m: string[] = []) => m.map((x, i) => (i && !/^[A-Z]{2}/.test(x) ? x[0].toLowerCase() + x.slice(1) : x)).join(', ');
+const presentations = projects.filter((p) => p.data.award);
+const others = projects.filter((p) => !p.data.award);
+---
+<BaseLayout title="CV" description="Curriculum vitae of Dr. Shivani Arun, public health researcher at the Isaac Centre for Public Health, IISc Bengaluru.">
+  <div class="wrap vita">
+    <header>
+      <h1>Dr. Shivani Arun</h1>
+      <p><strong>Senior Project Associate, Isaac Centre for Public Health, Indian Institute of Science (IISc), Bengaluru</strong></p>
+      <p><a href={`mailto:${email}`}>{email}</a> <a href="https://dr-shivani-arun.github.io/">dr-shivani-arun.github.io</a> <a href={orcid}>ORCID 0009-0004-1078-6307</a> <a href={linkedin}>LinkedIn</a></p>
+      <p class="screen"><a class="btn" href="/shivani-arun-cv.pdf">Download as PDF</a></p>
+    </header>
+    <section>
+      <h2>Research focus</h2>
+      <p>Safe, evidence-based use of AI in mental health care, with attention to Indian languages, frontline health workers and crisis referral. Wider interests in health worker education, diabetes prevention, oral health and spatial epidemiology.</p>
+    </section>
+    <section>
+      <h2>Research and programme experience</h2>
+      {roles.filter((r) => r.track === 'Research and programmes').map((r) => (
+        <article><p class="when">{span(r.start, r.end)}</p><div><h3>{r.title}</h3><p>{where(r.org, r.place)}</p><ul>{r.bullets.map((b) => <li>{b}</li>)}</ul></div></article>
+      ))}
+    </section>
+    <section>
+      <h2>Education</h2>
+      {education.map((e) => <article><p class="when">{span(e.start, e.end)}</p><div><h3>{e.degree}</h3><p>{e.org}</p>{e.note && <p>{e.note}</p>}</div></article>)}
+    </section>
+    <section>
+      <h2>Conference presentations</h2>
+      {presentations.map((p) => <article><p class="when">{p.data.period}</p><div><h3>{p.data.title}</h3><p>Poster, {p.data.venue}. {p.data.award}.</p></div></article>)}
+    </section>
+    <section>
+      <h2>Research projects</h2>
+      {others.map((p) => <article><p class="when">{p.data.period}</p><div><h3>{p.data.title}</h3><p>{p.data.role}, {p.data.venue}. {list(p.data.methods)}.</p></div></article>)}
+    </section>
+    <section>
+      <h2>Honours and awards</h2>
+      {awards.map((a) => <article><p class="when">{a.year}</p><div><h3>{a.name}</h3><p>{a.detail}</p></div></article>)}
+    </section>
+    <section>
+      <h2>Clinical and care experience</h2>
+      {roles.filter((r) => r.track === 'Clinic and care').map((r) => <article><p class="when">{span(r.start, r.end)}</p><div><h3>{r.title}</h3><p>{where(r.org, r.place)}</p></div></article>)}
+    </section>
+    <section>
+      <h2>Methods and skills</h2>
+      {skills.map((s) => <article><p class="when">{s.group}</p><div><p>{s.items}</p></div></article>)}
+    </section>
+    <section>
+      <h2>Certifications and memberships</h2>
+      {certifications.map((c) => <article><p class="when">{c.date}</p><div><p><strong>{c.name}</strong>, {c.org}</p></div></article>)}
+    </section>
+  </div>
+</BaseLayout>
