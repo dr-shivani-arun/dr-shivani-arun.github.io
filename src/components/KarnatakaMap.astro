@@ -1,0 +1,18 @@
+---
+import map from '../data/karnataka.json';
+const hot = ['Bangalore', 'Mysore'];
+const [bx, by] = map.points.bengaluru;
+const [mx, my] = map.points.mysuru;
+---
+<figure class="map">
+  <svg viewBox={`0 0 ${map.width + 70} ${map.height}`} role="img" aria-label="Map of Karnataka districts with Bengaluru and Mysuru marked">
+    <g class="districts">{map.districts.map((d) => <path d={d.d} class={hot.includes(d.name) ? 'hot' : undefined} />)}</g>
+    <g class="pts">
+      <circle cx={bx} cy={by} r="5" /><circle cx={mx} cy={my} r="5" />
+      <text x={bx + 34} y={by - 14}>Bengaluru</text>
+      <text x={mx - 78} y={my - 12} text-anchor="end">Mysuru</text>
+      <path d={`M${bx} ${by}L${bx + 30} ${by - 17}M${mx} ${my}L${mx - 72} ${my - 17}`} />
+    </g>
+  </svg>
+  <figcaption>District boundaries (2021): Pathways Data via <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener noreferrer">geoBoundaries</a>, ODbL</figcaption>
+</figure>

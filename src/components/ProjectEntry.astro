@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+const { entry, heading = 'h3' } = Astro.props as { entry: CollectionEntry<'research'>; heading?: 'h2' | 'h3' };
+const { title, venue, date, category, abstract, role, period, methods, cover, url, pdf, authors } = entry.data;
+const H = heading;
+---
+<article class="project" id={entry.slug}>
+  <div class="project-meta">
+    <p class="when">{period ?? date.getFullYear()}</p>
+    <p>{category}</p>
+  </div>
+  <div class="project-body">
+    <H>{title}</H>
+    {cover && <img src={cover} alt="" loading="lazy" />}
+    <p>{abstract}</p>
+    <dl>
+      {role ? <div><dt>Role</dt><dd>{role}</dd></div> : <div><dt>Authors</dt><dd>{authors.join(', ')}</dd></div>}
+      {venue && <div><dt>With</dt><dd>{venue}</dd></div>}
+      {methods && <div><dt>Methods</dt><dd>{methods.join(', ')}</dd></div>}
+    </dl>
+    {(url || pdf) && (
+      <p class="links">
+        {url && <a href={url} target="_blank" rel="noopener noreferrer">Read the publication</a>}
+        {pdf && <a href={pdf} target="_blank" rel="noopener noreferrer">Download PDF</a>}
+      </p>
+    )}
+  </div>
+</article>

@@ -4,5 +4,8 @@ authors: ["Shivani Arun", "National Human Rights Commission of India"]
 venue: "National Human Rights Commission of India"
 date: 2024-02-28
 category: "Community Health"
-abstract: "A qualitative study examining mental disability rights and social justice frameworks through field visits to police stations and support homes. Employing critical book reviews and community engagement, the study contributes to evidence for policy and advocacy targeted at vulnerable populations with mental disabilities."
+abstract: "A qualitative study of mental disability rights and social justice, drawing on field visits to police stations and homes supporting children with special needs, alongside critical book reviews. It contributes evidence for policy and advocacy on behalf of people with mental disabilities."
+role: "Research Intern"
+period: "Feb 2024"
+methods: ["Field visits", "Qualitative research", "Critical review"]
 ---

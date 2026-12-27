@@ -1,0 +1,42 @@
+---
+import { roles, education, span } from '../data/profile';
+const now = new Date();
+const idx = (ym: string) => +ym.slice(0, 4) * 12 + +ym.slice(5) - 1;
+const first = 2016 * 12 + 6;
+const last = now.getFullYear() * 12 + now.getMonth() + 1;
+const total = last - first;
+const pos = (s: string, e?: string) => {
+  const a = idx(s) - first;
+  const b = (e ? idx(e) + 1 : last) - first;
+  return `left:${((a / total) * 100).toFixed(2)}%;width:${(((b - a) / total) * 100).toFixed(2)}%`;
+};
+const years: number[] = [];
+for (let y = 2017; y <= now.getFullYear(); y++) years.push(y);
+const yearPos = (y: number) => `left:${(((y * 12 - first) / total) * 100).toFixed(2)}%`;
+const shortOrg = (o: string) => o.match(/\((\w+)\)/)?.[1] ?? o.replace(', Bengaluru', '').replace(' and Hospital', '').replace('National Human Rights Commission of India', 'NHRC India');
+const byStart = (a: { start: string }, b: { start: string }) => a.start.localeCompare(b.start);
+const groups = [
+  { name: 'Study', kind: 'study', items: [...education].sort(byStart).map((e) => ({ label: e.short, start: e.start, end: e.end as string | undefined })) },
+  ...(['Clinic and care', 'Research and programmes'] as const).map((t) => ({
+    name: t,
+    kind: t === 'Clinic and care' ? 'clinic' : 'research',
+    items: roles.filter((r) => r.track === t).sort(byStart).map((r) => ({ label: `${r.title}, ${shortOrg(r.org)}`, start: r.start, end: r.end })),
+  })),
+];
+---
+<div class="career">
+  <div class="axis" aria-hidden="true"><div class="track">{years.map((y) => <span style={yearPos(y)}><i>{y}</i></span>)}</div></div>
+  {groups.map((g) => (
+    <section class={g.kind}>
+      <h3>{g.name}</h3>
+      <ul>
+        {g.items.map((i) => (
+          <li>
+            <span class="lbl">{i.label}<span class="sr-only">, {span(i.start, i.end)}</span></span>
+            <span class="track" aria-hidden="true">{years.map((y) => <span class="tick" style={yearPos(y)} />)}<span class="bar" style={pos(i.start, i.end)} title={span(i.start, i.end)} /></span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>

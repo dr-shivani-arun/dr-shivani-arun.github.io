@@ -24,7 +24,7 @@ This guide explains how to add and edit content on the Dr. Shivani Arun website 
 | **Duration** | e.g. "4 hours", "2.5 hours" | ❌ No |
 | **Difficulty** | Beginner, Intermediate, or Advanced | ❌ No |
 | **Target Audience** | e.g. "Community Health Workers, ASHA workers" | ❌ No |
-| **Cover Image** | Upload an image (optional — a default placeholder will be used if left blank) | ❌ No |
+| **Cover Image** | Upload an image (optional; projects without one are shown as text only) | ❌ No |
 | **Module URL** | Link to the full module (if hosted externally) | ❌ No |
 
 4. Click **Save** (or **Save & Publish** to make it live immediately).

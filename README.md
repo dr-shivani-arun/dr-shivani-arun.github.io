@@ -1,67 +1,27 @@
-# Dr. Shivani Arun — Portfolio
+# Dr. Shivani Arun
 
-A modern, responsive portfolio website for **Dr. Shivani Arun** — Dentist, Public Health Researcher, Health Educator & MPH Gold Medalist at IISc Bengaluru.
-
-Built with **Astro** + **Tailwind CSS**, content managed via **Decap CMS** (Git-based admin panel).
-
----
-
-## 🚀 Quick Start
+Personal research website, built with [Astro](https://astro.build) and plain CSS. Live at https://dr-shivani-arun.github.io/
 
 ```bash
 npm install
 npm run dev      # http://localhost:4321
+npm run build    # output in dist/
 ```
 
-Build for production:
+## Updating content
 
-```bash
-npm run build
-npm run preview
-```
-
----
-
-## 🖼️ Adding / Replacing Images
-
-See **[IMAGE_UPLOAD_GUIDE.md](IMAGE_UPLOAD_GUIDE.md)** — written for non-technical helpers.
-
-The short version:
-
-| Image | Replace this file |
+| To change | Edit |
 |---|---|
-| Your headshot | `public/avatar.svg` |
-| Research cover (all cards) | `public/placeholders/research-cover-*.svg` |
-| Cover for one paper | Use the **CMS admin** at `/admin/` → Cover Image field |
+| Research projects and publications | `src/content/research/*.md` (one file each) |
+| Health education modules | `src/content/healthEducation/*.md` (one file each) |
+| Roles, education, awards, certifications, skills | `src/data/profile.ts` |
+| Images | See [IMAGE_UPLOAD_GUIDE.md](IMAGE_UPLOAD_GUIDE.md) |
+| Colours, type and layout | `src/styles/global.css` |
 
----
+Add `url` or `pdf` to a research file and a link to the publication appears. Add `url` to a module and an "Open the module" link appears.
 
-## 📝 Managing Content (Research, Publications)
+Pushing to `main` deploys through `.github/workflows/deploy.yml`.
 
-Content lives in `src/content/research/*.md` and can also be edited through the web admin panel:
+## Credits
 
-- **Admin panel:** `/admin/` (GitHub login required — must be an owner/collaborator)
-- **CMS config:** `public/admin/config.yml`
-- **Content schema:** `src/content/config.ts`
-
----
-
-## 📁 Project Structure
-
-```
-src/
-├── components/          # Nav, Footer, ResearchCard
-├── layouts/             # BaseLayout (shared SEO + chrome)
-├── pages/               # Home, About, Experience, Research
-└── content/research/    # Research publications (MD frontmatter)
-public/
-├── avatar.svg           # ← your headshot
-├── placeholders/        # ← cover placeholders
-└── admin/               # Decap CMS
-```
-
----
-
-## 🌐 Deploy
-
-This repo is configured to deploy automatically to GitHub Pages via `.github/workflows/deploy.yml` (Astro Pages). Push to `main` to publish.
+Typefaces: Sentient and Switzer from [Fontshare](https://www.fontshare.com). District boundaries: Pathways Data via [geoBoundaries](https://www.geoboundaries.org/), ODbL.

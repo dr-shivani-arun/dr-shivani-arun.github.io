@@ -4,5 +4,8 @@ authors: ["Shivani Arun", "GRAAM Research Team"]
 venue: "Grassroots Research And Advocacy Movement (GRAAM), Mysuru"
 date: 2024-11-01
 category: "Community Health"
-abstract: "Participated in community-based research initiatives at GRAAM addressing local civic development challenges. Conducted field assessments and facilitated focus group discussions with 30+ community members. Supported data collection, analysis, and reporting for projects aimed at enhancing community engagement in governance and sustainable development."
+abstract: "Community-based research on local civic development. Conducted field assessments, facilitated focus group discussions with 30+ community members, and supported the analysis and reporting behind projects on community engagement in governance and sustainable development."
+role: "Research Fellow"
+period: "Jun – Nov 2024"
+methods: ["Field assessments", "Focus groups", "Policy recommendations"]
 ---

@@ -16,8 +16,12 @@ const research = defineCollection({
       'Community Health',
     ]),
     abstract: z.string().optional(),
+    // Your role, the period and the methods used (shown beside the project)
+    role: z.string().optional(),
+    period: z.string().optional(),
+    methods: z.array(z.string()).optional(),
     // Cover image path relative to /public (e.g. /assets/research/my-paper.jpg)
-    // Leave empty to use the category placeholder.
+    // Leave empty to show the entry without an image.
     cover: z.string().optional(),
     url: z.string().url().optional(),
     pdf: z.string().optional(),

@@ -1,12 +1,10 @@
 import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://dr-shivani-arun.github.io',
   base: '/',
   integrations: [
-    tailwind(),
     sitemap({
       // Customise priority and changefreq per page for better SEO
       serialize: (item) => {
@@ -24,7 +22,7 @@ export default defineConfig({
           '/research': 'weekly',
           '/health-education': 'weekly',
         };
-        const path = item.url.replace('https://dr-shivani-arun.github.io', '');
+        const path = item.url.replace('https://dr-shivani-arun.github.io', '').replace(/(.)\/$/, '$1');
         return {
           ...item,
           priority: priorities[path] ?? 0.7,
