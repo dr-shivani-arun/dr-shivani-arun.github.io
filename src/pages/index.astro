@@ -34,12 +34,14 @@ const modules = (await getCollection('healthEducation')).sort(byDate);
 
   <section class="wrap sec">
     <h2 class="sr-only">Selected work</h2>
-    <article class="lead-work">
+    <article class:list={["lead-work", { "has-photo": lead.data.cover }]}>
       <h3><a href={`/research#${lead.slug}`}>{lead.data.title}</a></h3>
       <div>
+        {lead.data.award && <p class="prize">{lead.data.award}</p>}
         <p>{lead.data.abstract}</p>
         <p class="meta">{lead.data.role}, {lead.data.venue}. {lead.data.period ?? lead.data.date.getFullYear()}.</p>
       </div>
+      {lead.data.cover && <img src={lead.data.cover} alt={lead.data.coverAlt ?? ''} width="720" height="900" loading="lazy" />}
     </article>
     <ul class="work-list" role="list">
       {rest.slice(0, 4).map((r) => (

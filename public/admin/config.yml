@@ -26,6 +26,7 @@ collections:
           - IISc Project
           - MOOC Development
           - Community Health
+          - Diabetes Prevention
       - { label: Abstract, name: abstract, widget: text, required: false }
       - { label: Your Role, name: role, widget: string, required: false, hint: "e.g. 'Research Consultant'" }
       - { label: Period, name: period, widget: string, required: false, hint: "e.g. 'Oct – Dec 2025'" }
@@ -36,6 +37,8 @@ collections:
         media_folder: assets/research
         required: false
         hint: "Optional cover image for this research card. Leave blank to show the entry without an image."
+      - { label: Cover Image Description, name: coverAlt, widget: string, required: false }
+      - { label: Award, name: award, widget: string, required: false }
       - { label: Paper URL, name: url, widget: string, required: false }
       - { label: PDF Link, name: pdf, widget: string, required: false }
   - name: healthEducation

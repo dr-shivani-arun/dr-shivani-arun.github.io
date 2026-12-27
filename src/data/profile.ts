@@ -163,6 +163,7 @@ export const education = [
 ];
 
 export const awards = [
+  { year: '2026', name: 'Third place, poster presentation', detail: 'TREAT-DM International Conference, held at IISc by Diacon CURE Trust and Longevity India' },
   { year: '2026', name: 'Winning team, One Health concept note challenge', detail: 'Isaac Centre for Public Health, Indian Institute of Science' },
   { year: '2025', name: 'University Gold Medal, MPH', detail: 'JSS Academy of Higher Education & Research' },
   { year: '2021', name: 'College Topper and Gold Medal, BDS', detail: 'Rajiv Gandhi University of Health Sciences' },

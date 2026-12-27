@@ -8,7 +8,7 @@ const projects = (await getCollection('research')).sort((a, b) => b.data.date.ge
 <BaseLayout title="Research" description="Research projects by Dr. Shivani Arun on oral health, online training for health workers, spatial epidemiology, community health and mental disability rights.">
   <header class="wrap page-head">
     <h1>Research</h1>
-    <p>Projects in oral health, health worker education, spatial epidemiology and community health, from field visits and focus groups to curriculum and maps.</p>
+    <p>Projects in oral health, diabetes prevention, health worker education, spatial epidemiology and community health, from field visits and focus groups to curriculum and maps.</p>
   </header>
   <section class="wrap projects" aria-label="Projects">
     {projects.map((entry) => <ProjectEntry entry={entry} heading="h2" />)}

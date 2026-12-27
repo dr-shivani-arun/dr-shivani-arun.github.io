@@ -14,6 +14,7 @@ const research = defineCollection({
       'IISc Project',
       'MOOC Development',
       'Community Health',
+      'Diabetes Prevention',
     ]),
     abstract: z.string().optional(),
     // Your role, the period and the methods used (shown beside the project)
@@ -23,6 +24,8 @@ const research = defineCollection({
     // Cover image path relative to /public (e.g. /assets/research/my-paper.jpg)
     // Leave empty to show the entry without an image.
     cover: z.string().optional(),
+    coverAlt: z.string().optional(),
+    award: z.string().optional(),
     url: z.string().url().optional(),
     pdf: z.string().optional(),
   }),
