@@ -6,7 +6,8 @@ export default defineConfig({
   base: '/',
   // Old addresses, kept so shared links still work
   redirects: {
-    '/about': '/experience',
+    '/about': '/cv',
+    '/experience': '/cv',
     '/ai-mental-health': '/',
     '/health-education': '/',
     '/research': '/research/diabetes-prevention-attitudes',
@@ -19,11 +20,9 @@ export default defineConfig({
           '/': 1.0,
           '/cv': 0.8,
           '/research/diabetes-prevention-attitudes': 0.9,
-          '/experience': 0.8,
         };
         const changefreqs = {
           '/': 'monthly',
-          '/experience': 'monthly',
         };
         const path = item.url.replace('https://dr-shivani-arun.github.io', '').replace(/(.)\/$/, '$1');
         return {

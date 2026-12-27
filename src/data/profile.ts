@@ -1,4 +1,4 @@
-// Career, education and recognition. Edit this file to update the Experience and CV pages.
+// Career, education and recognition. Edit this file to update the CV page.
 // Keep each role to one line, and only list work she has done herself.
 export const email = 'drshivania07@gmail.com';
 export const linkedin = 'https://www.linkedin.com/in/shivani-arun/';
