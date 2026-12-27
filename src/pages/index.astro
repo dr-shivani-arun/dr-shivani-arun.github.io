@@ -1,104 +1,48 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import KarnatakaMap from '../components/KarnatakaMap.astro';
-import { getCollection } from 'astro:content';
+import { getEntry } from 'astro:content';
 import { awards } from '../data/profile';
-
-const byDate = (a: any, b: any) => b.data.date.getTime() - a.data.date.getTime();
-const [lead, ...rest] = (await getCollection('research')).sort(byDate);
-const modules = (await getCollection('healthEducation')).sort(byDate);
+const { data: study } = (await getEntry('research', 'diabetes-prevention-attitudes'))!;
 ---
 <BaseLayout>
   <section class="hero">
     <div class="wrap">
       <div class="hero-text">
         <h1>Dr. Shivani Arun</h1>
-        <p class="lede">A public health researcher focused on AI in mental health, and on the frontline health workers who see communities first.</p>
+        <p class="lede">Public health researcher and dentist, with a research interest in AI for mental health.</p>
         <p class="post"><strong>Indian Institute of Science (IISc), Bengaluru</strong>Senior Project Associate, Isaac Centre for Public Health</p>
-        <a class="btn" href="/ai-mental-health">AI and mental health</a>
-        <a class="btn-text" href="/research">All research</a>
+        <a class="btn" href={study.page}>Read her research</a>
+        <a class="btn-text" href="/cv">CV</a>
       </div>
       <img class="hero-photo" src="/portrait-hero.webp" width="800" height="800" alt="Portrait of Dr. Shivani Arun" fetchpriority="high" />
     </div>
   </section>
 
+  <section class="wrap sec">
+    <article class="lead-work has-photo">
+      <h2><a href={study.page}>{study.title}</a></h2>
+      <div>
+        <p class="prize">{study.award}, TREAT-DM 2026</p>
+        <p>{study.abstract}</p>
+        <a class="more" href={study.page}>Read the findings</a>
+      </div>
+      <img src={study.cover} alt={study.coverAlt} width="720" height="900" loading="lazy" />
+    </article>
+  </section>
+
   <section class="now">
     <div class="wrap now-grid">
-      <figure>
-        <img src="/assets/iisc/one-health-certificate.webp" width="950" height="851" loading="lazy" alt="Shivani Arun receiving her certificate at the One Health workshop, with the Indian Institute of Science seal on the banner behind" />
-        <figcaption>Receiving her certificate at Converging Perspectives, the Isaac Centre’s One Health workshop at IISc.</figcaption>
-      </figure>
+      <img src="/assets/iisc/one-health-certificate.webp" width="950" height="851" loading="lazy" alt="Shivani Arun receiving her certificate at the One Health workshop, with the Indian Institute of Science seal on the banner behind" />
       <div>
-        <h2>Now at the Indian Institute of Science</h2>
-        <p class="now-lead">Shivani is a Senior Project Associate at the Isaac Centre for Public Health, part of the Tata IISc Medical School, where she works on multidisciplinary public health research.</p>
-        <p>In 2026 she joined the Centre’s three-day One Health workshop, which connected human health with animals, ecosystems and climate. Her team was among the winners of its concept note challenge.</p>
-        <p class="now-links"><a class="more" href="https://www.linkedin.com/posts/shivani-arun_onehealth-publichealth-iisc-activity-7490252117069410304-fQ0y" target="_blank" rel="noopener noreferrer">Read her account of the workshop</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap sec focus">
-    <h2>Can AI support mental health care safely, in the languages people actually use?</h2>
-    <div class="focus-body">
-      <p>About 84.5% of people with a mental disorder in India go without treatment (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13487521/" target="_blank" rel="noopener noreferrer">Frontiers in Digital Health, 2026</a>). AI could widen access. It could also fail people at their most vulnerable.</p>
-      <p>Shivani comes to the question from public health, after coordinating a district mental health promotion programme at NIMHANS.</p>
-      <a class="more" href="/ai-mental-health">Read about her research focus</a>
-    </div>
-  </section>
-
-  <section class="wrap sec flush">
-    <h2 class="sr-only">Selected work</h2>
-    <article class:list={["lead-work", { "has-photo": lead.data.cover }]}>
-      <h3><a href={lead.data.page ?? `/research#${lead.slug}`}>{lead.data.title}</a></h3>
-      <div>
-        {lead.data.award && <p class="prize">{lead.data.award}</p>}
-        <p>{lead.data.abstract}</p>
-        <p class="meta">{lead.data.role}, {lead.data.venue}. {lead.data.period ?? lead.data.date.getFullYear()}.</p>
-        {lead.data.page && <a class="more" href={lead.data.page}>Read the findings</a>}
-      </div>
-      {lead.data.cover && <img src={lead.data.cover} alt={lead.data.coverAlt ?? ''} width="720" height="900" loading="lazy" />}
-    </article>
-    <ul class="work-list" role="list">
-      {rest.slice(0, 4).map((r) => (
-        <li>
-          <span class="meta">{r.data.date.getFullYear()}</span>
-          <h3><a href={`/research#${r.slug}`}>{r.data.title}</a></h3>
-          <span class="meta">{r.data.venue}</span>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section class="places">
-    <div class="wrap">
-      <KarnatakaMap />
-      <div class="places-text">
-        <h2>Research rooted in Karnataka</h2>
-        <p>Shivani trained and works in Karnataka, moving between research institutes, district programmes and community settings.</p>
-        <dl>
-          <div><dt>Bengaluru</dt><dd>Public health research at IISc, mental health programme coordination at NIMHANS, and oral health training at the Institute of Public Health.</dd></div>
-          <div><dt>Mysuru</dt><dd>MPH at JSS Academy of Higher Education & Research, a diabetes prevention study in urban and rural communities, and community research on local governance with GRAAM.</dd></div>
-        </dl>
-        <a class="more" href="/experience">Full experience</a>
+        <h2>One Health at IISc</h2>
+        <p class="now-lead">Shivani’s team was among the winners of the concept note challenge at the Isaac Centre’s 2026 One Health workshop.</p>
+        <a class="more" href="https://www.linkedin.com/posts/shivani-arun_onehealth-publichealth-iisc-activity-7490252117069410304-fQ0y" target="_blank" rel="noopener noreferrer">Read her account of the workshop</a>
       </div>
     </div>
   </section>
 
   <section class="wrap sec split">
-    <div>
-      <h2>Teaching frontline health workers</h2>
-      <p>Learning modules for ASHAs, ANMs, primary care nurses and community volunteers.</p>
-      <a class="more" href="/health-education">All modules</a>
-    </div>
-    <ul class="module-index" role="list">
-      {modules.map((m) => (
-        <li><a href={`/health-education#${m.slug}`}>{m.data.title}</a><span class="meta">{m.data.duration}</span></li>
-      ))}
-    </ul>
-  </section>
-
-  <section class="wrap sec split recog">
-    <h2>Recognition</h2>
+    <h2>Awards</h2>
     <dl class="dated">
       {awards.map((a) => <div><dt>{a.year}</dt><dd><strong>{a.href ? <a href={a.href}>{a.name}</a> : a.name}</strong>{a.detail}</dd></div>)}
     </dl>

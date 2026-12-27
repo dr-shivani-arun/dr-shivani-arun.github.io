@@ -4,25 +4,26 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://dr-shivani-arun.github.io',
   base: '/',
+  // Old addresses, kept so shared links still work
+  redirects: {
+    '/about': '/experience',
+    '/ai-mental-health': '/',
+    '/health-education': '/',
+    '/research': '/research/diabetes-prevention-attitudes',
+  },
   integrations: [
     sitemap({
       // Customise priority and changefreq per page for better SEO
       serialize: (item) => {
         const priorities = {
           '/': 1.0,
-          '/ai-mental-health': 0.9,
           '/cv': 0.8,
-          '/about': 0.8,
+          '/research/diabetes-prevention-attitudes': 0.9,
           '/experience': 0.8,
-          '/research': 0.9,
-          '/health-education': 0.9,
         };
         const changefreqs = {
           '/': 'monthly',
-          '/about': 'monthly',
           '/experience': 'monthly',
-          '/research': 'weekly',
-          '/health-education': 'weekly',
         };
         const path = item.url.replace('https://dr-shivani-arun.github.io', '').replace(/(.)\/$/, '$1');
         return {

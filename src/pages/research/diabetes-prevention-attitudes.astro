@@ -37,7 +37,6 @@ const jsonLd = {
   <article class="study">
     <header class="wrap page-head study-head">
       <div>
-      <p class="crumb"><a href="/research">Research</a></p>
       <p class="prize">{data.award}, TREAT-DM</p>
       <h1>{data.title}</h1>
       <p>{data.subtitle}</p>
@@ -53,7 +52,7 @@ const jsonLd = {
 
     <section class="band">
       <div class="wrap split">
-        <h2>Knowing is not the same as doing</h2>
+        <h2>Summary</h2>
         <div>
           <p class="study-lead">Across all five areas studied, what people knew about preventing diabetes often did not carry through to what they did. The interviews showed why: money, time, caregiving and long-held beliefs.</p>
           <dl class="sample">{sample.map(([n, t]) => <div><dt>{t}</dt><dd>{n}</dd></div>)}</dl>
@@ -62,7 +61,7 @@ const jsonLd = {
     </section>
 
     <section class="wrap sec">
-      <h2>What the survey and interviews found</h2>
+      <h2>Findings</h2>
       <div class="findings" role="table" aria-label="Findings by area of prevention">
         <div role="row" class="findings-head"><span role="columnheader">Area</span><span role="columnheader">Survey</span><span role="columnheader">What gets in the way</span><span role="columnheader">A misconception heard</span></div>
         {domains.map((d) => (
@@ -77,32 +76,21 @@ const jsonLd = {
     </section>
 
     <section class="wrap sec split flush">
-      <h2>How it was done</h2>
-      <dl class="terms">
-        <div><dt>Design</dt><dd>Sequential explanatory mixed methods: a survey first, then interviews to explain its results.</dd></div>
-        <div><dt>Places</dt><dd>Bannimantap and Medar Block in urban Mysuru, and the rural areas of Kadakola and Hadinaru.</dd></div>
-        <div><dt>Survey</dt><dd>A validated, pilot-tested questionnaire on knowledge, attitudes and practice. Adults with an Indian Diabetes Risk Score above 30 took part.</dd></div>
-        <div><dt>Interviews</dt><dd>In-depth interviews of 10 to 20 minutes with a purposive subsample, followed by inductive thematic analysis.</dd></div>
-        <div><dt>Analysis</dt><dd>Logistic regression, correlation and tests of association in SPSS.</dd></div>
-        <div><dt>Reading the results</dt><dd>Participants were chosen partly by convenience sampling, and correlations do not show cause.</dd></div>
-      </dl>
+      <h2>Methods</h2>
+      <div>
+        <p>Adults with an Indian Diabetes Risk Score above 30 answered a validated questionnaire on knowledge, attitudes and practice. They lived in Bannimantap and Medar Block in urban Mysuru, or in rural Kadakola and Hadinaru. A smaller group then took part in in-depth interviews.</p>
+        <p>Participants were chosen partly by convenience sampling, and correlations do not show cause.</p>
+      </div>
     </section>
 
-    <section class="wrap sec split flush">
-      <div>
-        <h2>What it means for prevention</h2>
-      </div>
-      <div>
-        <p>Awareness campaigns alone are unlikely to be enough. The authors call for culturally sensitive programmes built around families and communities, better training for health workers, and a place for mental and social well-being in India’s national programmes for non-communicable diseases.</p>
-        <h3 class="cite-head" id="cite">How to cite</h3>
-        <p>Arun S, Bilimale AS, Balan S. {full}. Poster presented at: TREAT-DM International Conference; August 2026; Bengaluru, India.</p>
-        <a class="more" href="/research">All research</a>
-      </div>
+    <section class="wrap sec split flush" id="cite">
+      <h2>How to cite</h2>
+      <p>Arun S, Bilimale AS, Balan S. {full}. Poster presented at: TREAT-DM International Conference; August 2026; Bengaluru, India.</p>
     </section>
 
     <section class="wrap split poster">
       <div>
-        <h2>The full poster</h2>
+        <h2>Poster</h2>
         <p>Select the image to read it at full size.</p>
       </div>
       <a href={data.pdf}><img src="/assets/research/diabetes-prevention-poster.webp" width="1400" height="1981" loading="lazy" alt="The conference poster, with methods, survey results, interview themes and conclusions. Opens the PDF." /></a>

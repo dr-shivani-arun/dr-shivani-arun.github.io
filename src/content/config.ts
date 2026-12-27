@@ -35,29 +35,4 @@ const research = defineCollection({
   }),
 });
 
-const healthEducation = defineCollection({
-  type: 'content',
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    date: z.coerce.date(),
-    category: z.enum([
-      'Oral Health',
-      'Digital Health Literacy',
-      'NCD Prevention',
-      'Community Health',
-      'Mental Health',
-      'Health Policy',
-    ]),
-    // 'article' | 'video' | 'interactive' | 'course' | 'webinar'
-    format: z.enum(['article', 'video', 'interactive', 'course', 'webinar']),
-    duration: z.string().optional(),
-    difficulty: z.enum(['Beginner', 'Intermediate', 'Advanced']).optional(),
-    targetAudience: z.string().optional(),
-    // Cover image path relative to /public
-    cover: z.string().optional(),
-    url: z.string().url().optional(),
-  }),
-});
-
-export const collections = { research, healthEducation };
+export const collections = { research };

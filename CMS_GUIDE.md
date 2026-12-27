@@ -8,26 +8,6 @@ This guide explains how to add and edit content on the Dr. Shivani Arun website 
 2. You will be prompted to log in with your GitHub account.
 3. After logging in, you'll see the **Content Manager** dashboard.
 
-## Adding a New Health Education Module
-
-1. In the left sidebar, click **Health Education**.
-2. Click the **New Health Education** button (top right).
-3. Fill in the fields:
-
-| Field | What to enter | Required? |
-|-------|--------------|-----------|
-| **Title** | The name of your module/course/resource | ✅ Yes |
-| **Description** | A short summary (2-3 sentences) | ✅ Yes |
-| **Date** | The publication or creation date | ✅ Yes |
-| **Category** | Choose from: Oral Health, Digital Health Literacy, NCD Prevention, Community Health, Mental Health, Health Policy | ✅ Yes |
-| **Format** | Choose from: article, video, interactive, course, webinar | ✅ Yes |
-| **Duration** | e.g. "4 hours", "2.5 hours" | ❌ No |
-| **Difficulty** | Beginner, Intermediate, or Advanced | ❌ No |
-| **Target Audience** | e.g. "Community Health Workers, ASHA workers" | ❌ No |
-| **Cover Image** | Upload an image (optional; projects without one are shown as text only) | ❌ No |
-| **Module URL** | Link to the full module (if hosted externally) | ❌ No |
-
-4. Click **Save** (or **Save & Publish** to make it live immediately).
 
 ## Adding a New Research Entry
 

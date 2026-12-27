@@ -1,45 +1,30 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import CareerChart from '../components/CareerChart.astro';
 import { roles, education, span } from '../data/profile';
+const where = (org: string, place: string) => (org.includes(place) ? org : `${org}, ${place}`);
 ---
-<BaseLayout title="Experience" description="Dr. Shivani Arun's career in public health research, programme coordination, health education and clinical dentistry.">
+<BaseLayout title="Experience" description="Dr. Shivani Arun's experience in public health research, mental health programme coordination and dentistry.">
   <header class="wrap page-head">
     <h1>Experience</h1>
-    <p>Five years of dental training, then a deliberate move from treating patients to studying the systems that reach them.</p>
-    <a class="more" href="/cv">View or download her CV</a>
+    <p>Shivani trained as a dentist, then moved into public health.</p>
   </header>
-  <section class="wrap" aria-labelledby="career-h">
-    <h2 id="career-h" class="sr-only">Career timeline</h2>
-    <CareerChart />
+  <section class="wrap cv" aria-label="Roles">
+    {roles.map((r) => (
+      <article>
+        <p class="when">{span(r.start, r.end)}</p>
+        <div><h2>{r.title}</h2><p class="meta">{where(r.org, r.place)}</p>{r.summary && <p>{r.summary}</p>}</div>
+      </article>
+    ))}
   </section>
   <section class="wrap sec">
-    <h2>Roles</h2>
+    <h2>Education</h2>
     <div class="cv">
-      {roles.map((r) => (
+      {education.map((e) => (
         <article>
-          <p class="when">{span(r.start, r.end)}</p>
-          <div>
-            <h3>{r.title}</h3>
-            <p class="org">{r.org}</p>
-            <p class="meta">{r.type}, {r.place}</p>
-            {r.bullets.length > 1 ? <ul>{r.bullets.map((b) => <li>{b}</li>)}</ul> : <p>{r.bullets[0]}</p>}
-          </div>
+          <p class="when">{span(e.start, e.end)}</p>
+          <div><h3>{e.degree}</h3><p class="meta">{e.org}</p>{e.note && <p>{e.note}</p>}</div>
         </article>
       ))}
-    </div>
-  </section>
-  <section class="band">
-    <div class="wrap">
-      <h2>Education</h2>
-      <div class="cv">
-        {education.map((e) => (
-          <article>
-            <p class="when">{span(e.start, e.end)}</p>
-            <div><h3>{e.degree}</h3><p class="org">{e.org}</p>{e.note && <p class="meta">{e.note}</p>}</div>
-          </article>
-        ))}
-      </div>
     </div>
   </section>
 </BaseLayout>
