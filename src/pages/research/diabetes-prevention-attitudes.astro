@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getEntry } from 'astro:content';
+const { data } = (await getEntry('research', 'diabetes-prevention-attitudes'))!;
+const site = 'https://dr-shivani-arun.github.io';
+const full = `${data.title}: ${data.subtitle}`;
+// Every figure and quotation on this page comes from the poster PDF.
+const sample = [
+  ['423', 'adults, urban and rural Mysuru'],
+  ['72.3%', 'women'],
+  ['82%', 'from low-income households'],
+  ['58.3%', 'with a high diabetes risk score'],
+];
+const domains = [
+  { name: 'Physical activity', numbers: 'Knowledge and attitude moved together (r = 0.86), but the link from knowledge to practice was weak.', barrier: 'Time, knee and back pain, low motivation, climate', belief: '“Household chores are sufficient exercise”' },
+  { name: 'Healthy diet', numbers: 'The strongest link between knowledge and practice (r = 0.34), yet good practice stayed under 1%.', barrier: 'Cost of fruit and vegetables, low literacy, taste, workload', belief: '“Jaggery/coffee is a safe sugar substitute”' },
+  { name: 'Rest and sleep', numbers: 'Women had higher odds of good knowledge, attitude and practice than men.', barrier: 'Financial stress, caregiving, nightmares', belief: '“Disturbed sleep is just a normal part of ageing”' },
+  { name: 'Socialisation', numbers: 'The strongest link between attitude and practice (r = 0.37).', barrier: 'Social fatigue, limited mobility, family restrictions', belief: '“No relation between socialisation and diabetes/health”' },
+  { name: 'Positive mental health', numbers: 'The weakest links between knowledge, attitude and practice.', barrier: 'Debt and money worries, low awareness, little time to learn', belief: '“Learning is only possible up to age 20”' },
+];
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'Poster', name: full, headline: data.title,
+  url: `${site}/research/diabetes-prevention-attitudes/`, datePublished: '2026-08', inLanguage: 'en', abstract: data.abstract,
+  author: [{ '@id': `${site}/#person` }, ...data.authors.slice(1).map((name) => ({ '@type': 'Person', name }))],
+  award: `${data.award}, TREAT-DM International Conference`,
+  encoding: { '@type': 'MediaObject', encodingFormat: 'application/pdf', contentUrl: site + data.pdf },
+};
+---
+<BaseLayout title="Attitudes toward diabetes prevention" description="A mixed-methods study of 423 adults at risk of type 2 diabetes in Mysuru, by Shivani Arun, Anil S. Bilimale and Sheeba Balan. Third place poster at TREAT-DM." jsonLd={jsonLd}>
+  <Fragment slot="head">
+    <meta name="citation_title" content={full} />
+    {data.authors.map((a) => <meta name="citation_author" content={a} />)}
+    <meta name="citation_publication_date" content="2026/08" />
+    <meta name="citation_conference_title" content="TREAT-DM International Conference" />
+    <meta name="citation_pdf_url" content={site + data.pdf} />
+  </Fragment>
+  <article class="study">
+    <header class="wrap page-head study-head">
+      <div>
+      <p class="crumb"><a href="/research">Research</a></p>
+      <p class="prize">{data.award}, TREAT-DM</p>
+      <h1>{data.title}</h1>
+      <p>{data.subtitle}</p>
+      <p class="byline"><strong>{data.authors.join(', ')}</strong>School of Public Health, JSS Medical College, JSS Academy of Higher Education & Research, Mysuru</p>
+      <a class="btn" href={data.pdf}>Read the poster (PDF)</a>
+      <a class="btn-text" href="#cite">How to cite</a>
+      </div>
+      <figure>
+        <img src={data.cover} width="720" height="900" alt={data.coverAlt} />
+        <figcaption>Shivani presenting the poster at TREAT-DM.</figcaption>
+      </figure>
+    </header>
+
+    <section class="band">
+      <div class="wrap split">
+        <h2>Knowing is not the same as doing</h2>
+        <div>
+          <p class="study-lead">Across all five areas studied, what people knew about preventing diabetes often did not carry through to what they did. The interviews showed why: money, time, caregiving and long-held beliefs.</p>
+          <dl class="sample">{sample.map(([n, t]) => <div><dt>{t}</dt><dd>{n}</dd></div>)}</dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap sec">
+      <h2>What the survey and interviews found</h2>
+      <div class="findings" role="table" aria-label="Findings by area of prevention">
+        <div role="row" class="findings-head"><span role="columnheader">Area</span><span role="columnheader">Survey</span><span role="columnheader">What gets in the way</span><span role="columnheader">A misconception heard</span></div>
+        {domains.map((d) => (
+          <div role="row">
+            <strong role="rowheader">{d.name}</strong>
+            <p role="cell">{d.numbers}</p>
+            <p role="cell" data-label="What gets in the way">{d.barrier}</p>
+            <p role="cell" data-label="A misconception heard">{d.belief}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="wrap sec split flush">
+      <h2>How it was done</h2>
+      <dl class="terms">
+        <div><dt>Design</dt><dd>Sequential explanatory mixed methods: a survey first, then interviews to explain its results.</dd></div>
+        <div><dt>Places</dt><dd>Bannimantap and Medar Block in urban Mysuru, and the rural areas of Kadakola and Hadinaru.</dd></div>
+        <div><dt>Survey</dt><dd>A validated, pilot-tested questionnaire on knowledge, attitudes and practice. Adults with an Indian Diabetes Risk Score above 30 took part.</dd></div>
+        <div><dt>Interviews</dt><dd>In-depth interviews of 10 to 20 minutes with a purposive subsample, followed by inductive thematic analysis.</dd></div>
+        <div><dt>Analysis</dt><dd>Logistic regression, correlation and tests of association in SPSS.</dd></div>
+        <div><dt>Reading the results</dt><dd>Participants were chosen partly by convenience sampling, and correlations do not show cause.</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap sec split flush">
+      <div>
+        <h2>What it means for prevention</h2>
+      </div>
+      <div>
+        <p>Awareness campaigns alone are unlikely to be enough. The authors call for culturally sensitive programmes built around families and communities, better training for health workers, and a place for mental and social well-being in India’s national programmes for non-communicable diseases.</p>
+        <h3 class="cite-head" id="cite">How to cite</h3>
+        <p>Arun S, Bilimale AS, Balan S. {full}. Poster presented at: TREAT-DM International Conference; August 2026; Bengaluru, India.</p>
+        <a class="more" href="/research">All research</a>
+      </div>
+    </section>
+
+    <section class="wrap split poster">
+      <div>
+        <h2>The full poster</h2>
+        <p>Select the image to read it at full size.</p>
+      </div>
+      <a href={data.pdf}><img src="/assets/research/diabetes-prevention-poster.webp" width="1400" height="1981" loading="lazy" alt="The conference poster, with methods, survey results, interview themes and conclusions. Opens the PDF." /></a>
+    </section>
+  </article>
+</BaseLayout>

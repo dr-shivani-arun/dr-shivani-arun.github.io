@@ -1,29 +1,31 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 const { entry, heading = 'h3' } = Astro.props as { entry: CollectionEntry<'research'>; heading?: 'h2' | 'h3' };
-const { title, venue, date, category, abstract, role, period, methods, cover, coverAlt, award, url, pdf, authors } = entry.data;
+const { title, venue, date, category, abstract, role, period, methods, cover, coverAlt, award, url, pdf, authors, page } = entry.data;
 const H = heading;
 ---
-<article class="project" id={entry.slug}>
+<article class:list={["project", { "has-photo": cover }]} id={entry.slug}>
   <div class="project-meta">
     <p class="when">{period ?? date.getFullYear()}</p>
     <p>{category}</p>
   </div>
   <div class="project-body">
-    <H>{title}</H>
-    {cover && <img src={cover} alt={coverAlt ?? ''} loading="lazy" />}
+    <H>{page ? <a href={page}>{title}</a> : title}</H>
     <p>{abstract}</p>
     <dl>
-      {role ? <div><dt>Role</dt><dd>{role}</dd></div> : <div><dt>Authors</dt><dd>{authors.join(', ')}</dd></div>}
+      {(!role || authors.length > 2) && <div><dt>Authors</dt><dd>{authors.join(', ')}</dd></div>}
+      {role && <div><dt>Role</dt><dd>{role}</dd></div>}
       {venue && <div><dt>With</dt><dd>{venue}</dd></div>}
       {award && <div><dt>Award</dt><dd>{award}</dd></div>}
       {methods && <div><dt>Methods</dt><dd>{methods.join(', ')}</dd></div>}
     </dl>
-    {(url || pdf) && (
+    {(url || pdf || page) && (
       <p class="links">
+        {page && <a href={page}>Read the findings</a>}
         {url && <a href={url} target="_blank" rel="noopener noreferrer">Read the publication</a>}
         {pdf && <a href={pdf} target="_blank" rel="noopener noreferrer">Download PDF</a>}
       </p>
     )}
   </div>
+  {cover && <img src={cover} alt={coverAlt ?? ''} width="720" height="900" loading="lazy" />}
 </article>

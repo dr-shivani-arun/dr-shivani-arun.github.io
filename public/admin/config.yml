@@ -13,6 +13,7 @@ collections:
     slug: "{{slug}}"
     fields:
       - { label: Title, name: title, widget: string }
+      - { label: Subtitle, name: subtitle, widget: string, required: false }
       - { label: Authors, name: authors, widget: list }
       - { label: Venue, name: venue, widget: string, required: false }
       - { label: Date, name: date, widget: datetime }
@@ -41,6 +42,7 @@ collections:
       - { label: Award, name: award, widget: string, required: false }
       - { label: Paper URL, name: url, widget: string, required: false }
       - { label: PDF Link, name: pdf, widget: string, required: false }
+      - { label: Project Page, name: page, widget: string, required: false, hint: "Path of a full page about this project, if one exists" }
   - name: healthEducation
     label: Health Education
     folder: src/content/healthEducation

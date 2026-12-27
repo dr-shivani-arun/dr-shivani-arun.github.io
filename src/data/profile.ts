@@ -162,8 +162,8 @@ export const education = [
   { short: 'Bachelor of Dental Surgery', degree: 'Bachelor of Dental Surgery (BDS)', org: 'Rajiv Gandhi University of Health Sciences', start: '2016-10', end: '2021-12', note: 'College topper and gold medalist. Editor of the college annual magazine.' },
 ];
 
-export const awards = [
-  { year: '2026', name: 'Third place, poster presentation', detail: 'TREAT-DM International Conference, held at IISc by Diacon CURE Trust and Longevity India' },
+export const awards: { year: string; name: string; detail: string; href?: string }[] = [
+  { year: '2026', name: 'Third place, poster presentation', detail: 'TREAT-DM International Conference, held at IISc by Diacon CURE Trust and Longevity India', href: '/research/diabetes-prevention-attitudes' },
   { year: '2026', name: 'Winning team, One Health concept note challenge', detail: 'Isaac Centre for Public Health, Indian Institute of Science' },
   { year: '2025', name: 'University Gold Medal, MPH', detail: 'JSS Academy of Higher Education & Research' },
   { year: '2021', name: 'College Topper and Gold Medal, BDS', detail: 'Rajiv Gandhi University of Health Sciences' },

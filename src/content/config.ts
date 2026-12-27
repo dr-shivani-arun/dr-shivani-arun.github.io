@@ -4,6 +4,8 @@ const research = defineCollection({
   type: 'content',
   schema: z.object({
     title: z.string(),
+    // Long second half of a title (shown on the project page and CV)
+    subtitle: z.string().optional(),
     authors: z.array(z.string()),
     venue: z.string().optional(),
     date: z.coerce.date(),
@@ -28,6 +30,8 @@ const research = defineCollection({
     award: z.string().optional(),
     url: z.string().url().optional(),
     pdf: z.string().optional(),
+    // Path of a full page about this project, if there is one
+    page: z.string().optional(),
   }),
 });
 

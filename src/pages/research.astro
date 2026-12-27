@@ -4,14 +4,22 @@ import ProjectEntry from '../components/ProjectEntry.astro';
 import { getCollection } from 'astro:content';
 import { interests, orcid } from '../data/profile';
 const projects = (await getCollection('research')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const studies = projects.filter((p) => p.data.page || p.data.award);
+const work = projects.filter((p) => !studies.includes(p));
 ---
 <BaseLayout title="Research" description="Research projects by Dr. Shivani Arun on oral health, online training for health workers, spatial epidemiology, community health and mental disability rights.">
   <header class="wrap page-head">
     <h1>Research</h1>
     <p>Her current focus is <a href="/ai-mental-health">AI in mental health</a>. Earlier projects cover oral health, diabetes prevention, health worker education, spatial epidemiology and community health, from field visits and focus groups to curriculum and maps.</p>
   </header>
-  <section class="wrap projects" aria-label="Projects">
-    {projects.map((entry) => <ProjectEntry entry={entry} heading="h2" />)}
+  <section class="wrap project-group">
+    <h2>Conference research</h2>
+    <div class="projects">{studies.map((entry) => <ProjectEntry entry={entry} heading="h3" />)}</div>
+  </section>
+  <section class="wrap project-group">
+    <h2>Project work</h2>
+    <p>Contributions to research and training led by the institutions named.</p>
+    <div class="projects">{work.map((entry) => <ProjectEntry entry={entry} heading="h3" />)}</div>
   </section>
   <section class="band">
     <div class="wrap split">

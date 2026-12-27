@@ -32,7 +32,7 @@ const others = projects.filter((p) => !p.data.award);
     </section>
     <section>
       <h2>Conference presentations</h2>
-      {presentations.map((p) => <article><p class="when">{p.data.period}</p><div><h3>{p.data.title}</h3><p>Poster, {p.data.venue}. {p.data.award}.</p></div></article>)}
+      {presentations.map((p) => <article><p class="when">{p.data.period}</p><div><h3>{p.data.title}{p.data.subtitle && `: ${p.data.subtitle}`}</h3><p>{p.data.authors.join(', ')}. Poster, {p.data.venue}. {p.data.award}.</p></div></article>)}
     </section>
     <section>
       <h2>Research projects</h2>

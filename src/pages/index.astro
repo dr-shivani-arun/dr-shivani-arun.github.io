@@ -49,11 +49,12 @@ const modules = (await getCollection('healthEducation')).sort(byDate);
   <section class="wrap sec flush">
     <h2 class="sr-only">Selected work</h2>
     <article class:list={["lead-work", { "has-photo": lead.data.cover }]}>
-      <h3><a href={`/research#${lead.slug}`}>{lead.data.title}</a></h3>
+      <h3><a href={lead.data.page ?? `/research#${lead.slug}`}>{lead.data.title}</a></h3>
       <div>
         {lead.data.award && <p class="prize">{lead.data.award}</p>}
         <p>{lead.data.abstract}</p>
         <p class="meta">{lead.data.role}, {lead.data.venue}. {lead.data.period ?? lead.data.date.getFullYear()}.</p>
+        {lead.data.page && <a class="more" href={lead.data.page}>Read the findings</a>}
       </div>
       {lead.data.cover && <img src={lead.data.cover} alt={lead.data.coverAlt ?? ''} width="720" height="900" loading="lazy" />}
     </article>
@@ -76,7 +77,7 @@ const modules = (await getCollection('healthEducation')).sort(byDate);
         <p>Shivani trained and works in Karnataka, moving between research institutes, district programmes and community settings.</p>
         <dl>
           <div><dt>Bengaluru</dt><dd>Public health research at IISc, mental health programme coordination at NIMHANS, and oral health training at the Institute of Public Health.</dd></div>
-          <div><dt>Mysuru</dt><dd>MPH at JSS Academy of Higher Education & Research, and community research on local governance with GRAAM.</dd></div>
+          <div><dt>Mysuru</dt><dd>MPH at JSS Academy of Higher Education & Research, a diabetes prevention study in urban and rural communities, and community research on local governance with GRAAM.</dd></div>
         </dl>
         <a class="more" href="/experience">Full experience</a>
       </div>
@@ -99,7 +100,7 @@ const modules = (await getCollection('healthEducation')).sort(byDate);
   <section class="wrap sec split recog">
     <h2>Recognition</h2>
     <dl class="dated">
-      {awards.map((a) => <div><dt>{a.year}</dt><dd><strong>{a.name}</strong>{a.detail}</dd></div>)}
+      {awards.map((a) => <div><dt>{a.year}</dt><dd><strong>{a.href ? <a href={a.href}>{a.name}</a> : a.name}</strong>{a.detail}</dd></div>)}
     </dl>
   </section>
 </BaseLayout>

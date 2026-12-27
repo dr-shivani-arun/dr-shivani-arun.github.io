@@ -29,7 +29,7 @@ import { awards, certifications, skills } from '../data/profile';
   </section>
   <section class="wrap sec split">
     <h2>Honours and awards</h2>
-    <dl class="dated">{awards.map((a) => <div><dt>{a.year}</dt><dd><strong>{a.name}</strong>{a.detail}</dd></div>)}</dl>
+    <dl class="dated">{awards.map((a) => <div><dt>{a.year}</dt><dd><strong>{a.href ? <a href={a.href}>{a.name}</a> : a.name}</strong>{a.detail}</dd></div>)}</dl>
   </section>
   <section class="wrap sec split flush">
     <h2>Certifications and memberships</h2>

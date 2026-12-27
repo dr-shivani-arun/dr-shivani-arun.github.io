@@ -55,6 +55,7 @@ const person = {
     <link rel="preload" href="/fonts/sentient-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
+    <slot name="head" />
     {jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
