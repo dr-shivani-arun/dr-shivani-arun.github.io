@@ -163,6 +163,7 @@ export const education = [
 ];
 
 export const awards = [
+  { year: '2026', name: 'Winning team, One Health concept note challenge', detail: 'Isaac Centre for Public Health, Indian Institute of Science' },
   { year: '2025', name: 'University Gold Medal, MPH', detail: 'JSS Academy of Higher Education & Research' },
   { year: '2021', name: 'College Topper and Gold Medal, BDS', detail: 'Rajiv Gandhi University of Health Sciences' },
   { year: '2021', name: 'Dr C L Sathish Babu Award', detail: 'Indian Prosthodontic Society, for the highest marks in Prosthodontics in the final year of BDS' },
