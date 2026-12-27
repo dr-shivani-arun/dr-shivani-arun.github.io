@@ -192,6 +192,7 @@ export const skills = [
 ];
 
 export const interests = [
+  { title: 'AI in mental health', text: 'Safe, evidence-based use of AI in mental health care, with attention to Indian languages, frontline workers and crisis referral.' },
   { title: 'Oral health and systemic disease', text: 'The two-way link between oral health and non-communicable diseases, with a focus on community oral health promotion.' },
   { title: 'Digital health education', text: 'Evidence-based online learning for frontline health workers across diverse regions.' },
   { title: 'Spatial epidemiology', text: 'Mapping disease incidence with QGIS to inform targeted public health interventions.' },
