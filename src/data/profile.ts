@@ -42,6 +42,14 @@ export const awards: { year: string; name: string; detail: string; href?: string
   { year: '2021', name: 'Dr C L Sathish Babu Award', detail: 'Indian Prosthodontic Society, for the highest marks in Prosthodontics' },
 ];
 
+// Shown on the home page. Keep to work she did herself.
+export const projects = [
+  { year: '2025', name: 'Online oral health course for frontline health workers', org: 'Institute of Public Health, Bengaluru', detail: 'Reviewed the evidence, assessed training needs and helped write modules for a course (MOOC) meant to reach more than 500 health workers.' },
+  { year: '2025', name: 'Mapping disease from community survey data', org: 'Institute of Public Health, Bengaluru', detail: 'Used QGIS to map disease incidence from more than 1,000 survey responses.' },
+  { year: '2024', name: 'Community participation in local development', org: 'GRAAM, Mysuru', detail: 'Ran focus groups with more than 30 residents to identify their main social and environmental concerns.' },
+  { year: '2024', name: 'Mental disability rights and social justice', org: 'National Human Rights Commission of India', detail: 'Contributed to the study “Empowering Inclusion”, with visits to police stations and homes supporting children with special needs.' },
+];
+
 export const credentials = [
   { date: 'Jul 2026', name: 'Lifetime member', org: 'One Health Network of India' },
   { date: 'Dec 2023', name: 'Licensed Dental Practitioner', org: 'Karnataka State Dental Council' },

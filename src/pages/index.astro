@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getEntry } from 'astro:content';
-import { awards } from '../data/profile';
+import { awards, projects } from '../data/profile';
 const { data: study } = (await getEntry('research', 'diabetes-prevention-attitudes'))!;
 ---
 <BaseLayout>
@@ -28,6 +28,13 @@ const { data: study } = (await getEntry('research', 'diabetes-prevention-attitud
       </div>
       <img src={study.cover} alt={study.coverAlt} width="720" height="900" loading="lazy" />
     </article>
+  </section>
+
+  <section class="wrap sec split projects">
+    <h2>Projects</h2>
+    <dl class="dated">
+      {projects.map((p) => <div><dt>{p.year}</dt><dd><strong>{p.name}</strong>{p.org}<p>{p.detail}</p></dd></div>)}
+    </dl>
   </section>
 
   <section class="now">
